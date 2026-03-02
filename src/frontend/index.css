@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Bricolage Grotesque (Display) ── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Outfit (Body) ── */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── JetBrains Mono (Mono / Badges) ── */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Minecraft dark-nether theme: deep obsidian bg, green grass accent, purple nether glow */
+    --background:        0.10 0.008 285;
+    --foreground:        0.95 0.015 100;
+    --card:              0.14 0.012 285;
+    --card-foreground:   0.93 0.015 100;
+    --popover:           0.16 0.014 285;
+    --popover-foreground:0.93 0.015 100;
+
+    /* Primary: Nether portal purple */
+    --primary:           0.62 0.22  295;
+    --primary-foreground:0.98 0     0;
+
+    /* Secondary: Grass green */
+    --secondary:         0.55 0.17  145;
+    --secondary-foreground:0.05 0.01 145;
+
+    /* Muted: dark panels */
+    --muted:             0.18 0.010 285;
+    --muted-foreground:  0.65 0.020 285;
+
+    /* Accent: neon lime (diamond pickaxe glow) */
+    --accent:            0.80 0.22  135;
+    --accent-foreground: 0.08 0.010 285;
+
+    /* Destructive */
+    --destructive:       0.55 0.23   28;
+    --destructive-foreground:0.98 0  0;
+
+    --border:            0.28 0.030 285;
+    --input:             0.22 0.020 285;
+    --ring:              0.62 0.22  295;
+
+    /* Charts */
+    --chart-1: 0.62 0.22  295;
+    --chart-2: 0.55 0.17  145;
+    --chart-3: 0.80 0.22  135;
+    --chart-4: 0.70 0.20   50;
+    --chart-5: 0.55 0.23   28;
+
+    /* Sidebar */
+    --sidebar:               0.12 0.010 285;
+    --sidebar-foreground:    0.93 0.015 100;
+    --sidebar-primary:       0.62 0.22  295;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent:        0.80 0.22  135;
+    --sidebar-accent-foreground: 0.08 0.010 285;
+    --sidebar-border:        0.28 0.030 285;
+    --sidebar-ring:          0.62 0.22  295;
+
+    /* Custom game tokens */
+    --nether-purple: 0.62 0.22 295;
+    --grass-green:   0.55 0.17 145;
+    --diamond-cyan:  0.78 0.14 205;
+    --lava-orange:   0.70 0.23  45;
+    --obsidian:      0.10 0.008 285;
+    --glow-size: 0 0 20px oklch(0.62 0.22 295 / 0.5), 0 0 40px oklch(0.62 0.22 295 / 0.2);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, oklch(0.20 0.04 285 / 0.6) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 100%, oklch(0.20 0.06 145 / 0.2) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  /* Pixel / blocky text for display headings */
+  .font-pixel {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* Nether glow effect */
+  .nether-glow {
+    text-shadow: 0 0 10px oklch(0.62 0.22 295 / 0.8), 0 0 30px oklch(0.62 0.22 295 / 0.4);
+  }
+
+  .grass-glow {
+    text-shadow: 0 0 10px oklch(0.80 0.22 135 / 0.8), 0 0 30px oklch(0.80 0.22 135 / 0.4);
+  }
+
+  /* Card with nether border */
+  .card-nether {
+    border: 1px solid oklch(0.62 0.22 295 / 0.3);
+    box-shadow: 0 0 30px oklch(0.62 0.22 295 / 0.07), inset 0 1px 0 oklch(0.62 0.22 295 / 0.1);
+  }
+
+  .card-grass {
+    border: 1px solid oklch(0.80 0.22 135 / 0.3);
+    box-shadow: 0 0 30px oklch(0.80 0.22 135 / 0.07), inset 0 1px 0 oklch(0.80 0.22 135 / 0.1);
+  }
+
+  /* Pixel border decoration */
+  .pixel-border {
+    position: relative;
+  }
+  .pixel-border::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, oklch(0.62 0.22 295) 0%, oklch(0.80 0.22 135) 50%, oklch(0.62 0.22 295) 100%);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  /* Scanline overlay for retro effect */
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      oklch(0 0 0 / 0.05) 2px,
+      oklch(0 0 0 / 0.05) 4px
+    );
+    pointer-events: none;
+    border-radius: inherit;
+  }
+}
